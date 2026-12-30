@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "note": "Real UMvC3 Steam internal character IDs (0-51). Move IDs (0xXXXX) can be extended per character as you observe them live in the HUD."
+  },
+  "characters": {
+    "0": "CPU Dummy",
+    "1": "Ryu",
+    "2": "Chun-Li",
+    "3": "Akuma",
+    "4": "Chris",
+    "5": "Wesker",
+    "6": "Viewtiful Joe",
+    "7": "Dante",
+    "8": "Trish",
+    "9": "Frank West",
+    "10": "Spencer",
+    "11": "Arthur",
+    "12": "Amaterasu",
+    "13": "Zero",
+    "14": "Tron Bonne",
+    "15": "Morrigan",
+    "16": "Hsien-Ko",
+    "17": "Felicia",
+    "18": "C. Viper",
+    "19": "Haggar",
+    "20": "Jill",
+    "21": "Strider Hiryu",
+    "22": "Vergil",
+    "23": "Phoenix Wright",
+    "24": "Firebrand",
+    "25": "Nemesis",
+    "26": "Spider-Man",
+    "27": "Captain America",
+    "28": "Wolverine",
+    "29": "Magneto",
+    "30": "Hulk",
+    "31": "She-Hulk",
+    "32": "Taskmaster",
+    "33": "Iron Man",
+    "34": "Thor",
+    "35": "Doctor Doom",
+    "36": "Phoenix",
+    "37": "Shuma-Gorath",
+    "38": "M.O.D.O.K.",
+    "39": "Dormammu",
+    "40": "Deadpool",
+    "41": "Storm",
+    "42": "Super-Skrull",
+    "43": "Sentinel",
+    "44": "X-23",
+    "45": "Nova",
+    "46": "Rocket Raccoon",
+    "47": "Ghost Rider",
+    "48": "Iron Fist",
+    "49": "Doctor Strange",
+    "50": "Hawkeye",
+    "51": "Galactus"
+  },
+  "moves": {
+    "-1": {
+      "0x0000": "Idle",
+      "0x001E": "Stand Block",
+      "0x001F": "Crouch Block"
+    },
+    "7": {
+      "0x0168": "5S (Launcher)"
+    }
+  }
+}

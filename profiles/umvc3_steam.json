@@ -1,0 +1,480 @@
+{
+  "name": "umvc3_steam_v106",
+  "module": "umvc3.exe",
+  "pointer_size": 8,
+  "game_version": "Steam v1.0.6",
+  "verified": true,
+  "notes": "Verified module-relative offsets (VA - 0x140000000) extracted from EternalYoshi/UMVC3TrainingToolsInt, EternalYoshi/SphereTest, and newtonjin/UMVC3HitboxViewer. Dynamic point-character linked-list traversal (supporting tags, snaps, KOs, active assists, and live hitbox/hurtbox spheres) runs automatically via umvc3_fd/umvc3_native.py. Custom pointer chains below can override individual fields if needed.",
+  "fields": {
+    "game_frame": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Global match/training mode frame counter incrementing by 1 per 60Hz tick."
+    },
+    "p1_character_id": {
+      "base_offset": "0xD50E58",
+      "offsets": ["0x44"],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P1 Slot 1 character ID via sBattleSetting (0xD50E58)+0x44 (stride 0x58). Native reader resolves active tagged-in slot."
+    },
+    "p1_move_id": {
+      "base_offset": "0xD44A70",
+      "offsets": ["0x58", "0x08", "0x1310"],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P1 Slot 1 AnimIDA/ActionID via sCharacter (0xD44A70)->+0x58->+0x08->+0x1310. Native reader resolves active tagged-in slot."
+    },
+    "p1_anim_frame": {
+      "base_offset": "0xD44A70",
+      "offsets": ["0x58", "0x08", "0x132C"],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P1 Slot 1 CurrentFrameA float via sCharacter (0xD44A70)->+0x58->+0x08->+0x132C."
+    },
+    "p1_move_total_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Optional total animation frame length of P1's current move."
+    },
+    "p1_hit_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 has an active attack hitbox."
+    },
+    "p1_throw_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 has an active throw box."
+    },
+    "p1_invulnerable": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True during P1 strike/full invulnerability frames."
+    },
+    "p1_armor": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 has armor frames."
+    },
+    "p1_in_hitstun": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 is in ground or air hitstun."
+    },
+    "p1_in_blockstun": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 is in blockstun."
+    },
+    "p1_in_superflash": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True during hyper combo startup freeze (superflash)."
+    },
+    "p1_hitstop_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining hitstop freeze frames for P1."
+    },
+    "p1_hitstun_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining hitstun frames on P1."
+    },
+    "p1_blockstun_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining blockstun frames on P1."
+    },
+    "p1_recovery_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining recovery frames for P1's current move."
+    },
+    "p1_combo_hits": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Current combo hit counter applied to P1."
+    },
+    "p1_combo_timer_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Elapsed combo timer in frames (drives UMvC3 hitstun deterioration)."
+    },
+    "p1_hsd_factor": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Optional direct UMvC3 hitstun decay multiplier float (1.0 = fresh)."
+    },
+    "p1_pushblock_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P1 is advancing guard (pushblock) active."
+    },
+    "p1_xfactor_level": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u8",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 X-Factor level (0 inactive, 1-3 active)."
+    },
+    "p1_health": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 current HP."
+    },
+    "p1_max_health": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 max HP."
+    },
+    "p1_meter": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 hyper combo gauge (0.0 - 5.0)."
+    },
+    "p1_pos_x": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 stage X coordinate."
+    },
+    "p1_pos_y": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 stage Y coordinate."
+    },
+    "p1_facing": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i8",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P1 facing direction (+1 right, -1 left)."
+    },
+    "p1_assist_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while a P1 assist is active on screen."
+    },
+    "p2_character_id": {
+      "base_offset": "0xD50E58",
+      "offsets": ["0x14C"],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P2 Slot 1 character ID via sBattleSetting (0xD50E58)+0x44+3*0x58. Native reader resolves active tagged-in slot."
+    },
+    "p2_move_id": {
+      "base_offset": "0xD44A70",
+      "offsets": ["0x328", "0x08", "0x1310"],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P2 Slot 1 AnimIDA/ActionID via sCharacter (0xD44A70)->+0x328->+0x08->+0x1310."
+    },
+    "p2_anim_frame": {
+      "base_offset": "0xD44A70",
+      "offsets": ["0x328", "0x08", "0x132C"],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": true,
+      "description": "P2 Slot 1 CurrentFrameA float via sCharacter (0xD44A70)->+0x328->+0x08->+0x132C."
+    },
+    "p2_move_total_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Optional total animation frame length of P2's current move."
+    },
+    "p2_hit_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 has an active attack hitbox."
+    },
+    "p2_throw_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 has an active throw box."
+    },
+    "p2_invulnerable": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True during P2 strike/full invulnerability frames."
+    },
+    "p2_armor": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 has armor frames."
+    },
+    "p2_in_hitstun": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 is in ground or air hitstun."
+    },
+    "p2_in_blockstun": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 is in blockstun."
+    },
+    "p2_in_superflash": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True during P2 hyper combo startup freeze."
+    },
+    "p2_hitstop_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining hitstop freeze frames for P2."
+    },
+    "p2_hitstun_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining hitstun frames on P2."
+    },
+    "p2_blockstun_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining blockstun frames on P2."
+    },
+    "p2_recovery_remaining": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Remaining recovery frames for P2's current move."
+    },
+    "p2_combo_hits": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Current combo hit counter applied to P2."
+    },
+    "p2_combo_timer_frames": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Elapsed combo timer in frames (drives UMvC3 hitstun deterioration)."
+    },
+    "p2_hsd_factor": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "Optional direct UMvC3 hitstun decay multiplier float (1.0 = fresh)."
+    },
+    "p2_pushblock_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while P2 is advancing guard (pushblock) active."
+    },
+    "p2_xfactor_level": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "u8",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 X-Factor level (0 inactive, 1-3 active)."
+    },
+    "p2_health": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 current HP."
+    },
+    "p2_max_health": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 max HP."
+    },
+    "p2_meter": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 hyper combo gauge (0.0 - 5.0)."
+    },
+    "p2_pos_x": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 stage X coordinate."
+    },
+    "p2_pos_y": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "f32",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 stage Y coordinate."
+    },
+    "p2_facing": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "i8",
+      "bit_mask": null,
+      "verified": false,
+      "description": "P2 facing direction (+1 right, -1 left)."
+    },
+    "p2_assist_active": {
+      "base_offset": null,
+      "offsets": [],
+      "value_type": "bool",
+      "bit_mask": null,
+      "verified": false,
+      "description": "True while a P2 assist is active on screen."
+    }
+  },
+  "hitbox_arrays": {
+    "p1_boxes": {
+      "base_offset": null,
+      "offsets": [],
+      "count_field": null,
+      "max_boxes": 16,
+      "stride": "0x20",
+      "x_off": "0x00",
+      "y_off": "0x04",
+      "w_off": "0x08",
+      "h_off": "0x0C",
+      "kind_off": "0x10",
+      "verified": false,
+      "description": "Optional live 2D-projected collision box array for P1 (0=hurt, 1=hit, 2=push, 3=throw)."
+    },
+    "p2_boxes": {
+      "base_offset": null,
+      "offsets": [],
+      "count_field": null,
+      "max_boxes": 16,
+      "stride": "0x20",
+      "x_off": "0x00",
+      "y_off": "0x04",
+      "w_off": "0x08",
+      "h_off": "0x0C",
+      "kind_off": "0x10",
+      "verified": false,
+      "description": "Optional live 2D-projected collision box array for P2 (0=hurt, 1=hit, 2=push, 3=throw)."
+    }
+  }
+}

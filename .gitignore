@@ -1,0 +1,15 @@
+# Cloned third-party reference repos (do not commit!)
+refs/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Logs and local OS files
+*.log
+.DS_Store
+Thumbs.db

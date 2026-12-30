@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UMvC3 FrameLab — Live Frame Data Overlay</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">M3</span>
+        <div class="brand-text">
+          <h1>UMvC3 FrameLab</h1>
+          <span id="status-message" class="status-sub">Connecting to 60Hz stream…</span>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <span id="mode-badge" class="pill pill-demo">DEMO</span>
+        <span id="profile-badge" class="pill pill-muted">0/55 offsets</span>
+        <span id="rb-badge" class="pill pill-waiting hidden" title="Timestone rollback rewinds handled">RB 0</span>
+        <span id="frame-badge" class="pill pill-mono">F 0</span>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-pause" class="btn" title="Pause / Resume (Space)">Pause</button>
+        <button id="btn-step" class="btn" title="Step +1 Frame (.)">+1F</button>
+        <button id="btn-reset" class="btn" title="Reset Engine (R)">Reset</button>
+        <button id="btn-hitbox" class="btn" title="Toggle Hitbox/Hurtbox View (H)">Boxes</button>
+        <button id="btn-compact" class="btn" title="Compact HUD (C)">Compact</button>
+        <button id="btn-obs" class="btn" title="Toggle OBS Transparent Mode (T)">OBS</button>
+        <button id="btn-calibrate" class="btn btn-accent" title="Calibration & Offsets (O)">Offsets</button>
+        <button id="btn-guide" class="btn" title="Integration Notes (?)">?</button>
+      </div>
+    </header>
+
+    <!-- Honest Banner when attached but uncalibrated (no fake demo data shown) -->
+    <div id="uncal-banner" class="uncal-banner hidden">
+      <div class="uncal-text">
+        <strong>Profile Uncalibrated (0 required offsets mapped):</strong>
+        <span id="uncal-banner-msg">Attached to umvc3.exe, waiting for calibrated memory offsets before showing live frame data.</span>
+      </div>
+      <button id="btn-banner-cal" class="btn btn-accent">Calibrate Offsets (O)</button>
+    </div>
+
+    <!-- Primary Side-by-Side Fighter Numeric Readouts -->
+    <main class="hud-grid">
+      <section class="fighter-card p1" id="p1-card">
+        <div class="card-head">
+          <div class="fighter-title">
+            <span class="side-tag side-p1">P1</span>
+            <span id="p1-char" class="char-name">—</span>
+            <span id="p1-icon" class="char-icon hidden" aria-hidden="true"></span>
+            <a id="p1-wiki" class="wiki-link hidden" target="_blank" rel="noreferrer" title="Open SuperCombo Wiki">SC</a>
+            <span id="p1-state" class="state-chip">IDLE</span>
+          </div>
+          <div class="flags" id="p1-flags"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="adv-box" id="p1-adv-box">
+            <span class="adv-label">ADVANTAGE</span>
+            <span id="p1-adv" class="adv-value">—</span>
+            <span id="p1-outcome" class="adv-meta">whiff</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat"><span class="k">STARTUP</span><span id="p1-startup" class="v">—</span></div>
+            <div class="stat"><span class="k">ACTIVE</span><span id="p1-active" class="v">0</span></div>
+            <div class="stat"><span class="k">RECOVERY</span><span id="p1-recovery" class="v">0</span></div>
+            <div class="stat"><span class="k">TOTAL</span><span id="p1-total" class="v">0</span></div>
+            <div class="stat stat-wide">
+              <span class="k">MOVE ID <span class="k-hint">(click to name)</span></span>
+              <span class="v mv-editable" id="p1-move-btn" title="Click to label this move ID in data/moves.json"><span id="p1-move-hex" class="mono">0x0000</span> <span id="p1-move-name" class="mv-name">Idle</span></span>
+            </div>
+            <div class="stat stat-wide">
+              <span class="k">STUN / GAP</span>
+              <span class="v"><span id="p1-stun">0F</span> <span id="p1-gap" class="gap-tag">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hsd-row">
+          <div class="hsd-head">
+            <span>HSD / DECAY <em id="p1-hsd-src" class="src-tag">EST</em></span>
+            <span id="p1-hsd-text">100% · Fresh · 0 hits</span>
+          </div>
+          <div class="hsd-track"><div id="p1-hsd-fill" class="hsd-fill" style="width:100%"></div></div>
+        </div>
+      </section>
+
+      <section class="fighter-card p2" id="p2-card">
+        <div class="card-head">
+          <div class="fighter-title">
+            <span class="side-tag side-p2">P2</span>
+            <span id="p2-char" class="char-name">—</span>
+            <span id="p2-icon" class="char-icon hidden" aria-hidden="true"></span>
+            <a id="p2-wiki" class="wiki-link hidden" target="_blank" rel="noreferrer" title="Open SuperCombo Wiki">SC</a>
+            <span id="p2-state" class="state-chip">IDLE</span>
+          </div>
+          <div class="flags" id="p2-flags"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="adv-box" id="p2-adv-box">
+            <span class="adv-label">ADVANTAGE</span>
+            <span id="p2-adv" class="adv-value">—</span>
+            <span id="p2-outcome" class="adv-meta">whiff</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat"><span class="k">STARTUP</span><span id="p2-startup" class="v">—</span></div>
+            <div class="stat"><span class="k">ACTIVE</span><span id="p2-active" class="v">0</span></div>
+            <div class="stat"><span class="k">RECOVERY</span><span id="p2-recovery" class="v">0</span></div>
+            <div class="stat"><span class="k">TOTAL</span><span id="p2-total" class="v">0</span></div>
+            <div class="stat stat-wide">
+              <span class="k">MOVE ID <span class="k-hint">(click to name)</span></span>
+              <span class="v mv-editable" id="p2-move-btn" title="Click to label this move ID in data/moves.json"><span id="p2-move-hex" class="mono">0x0000</span> <span id="p2-move-name" class="mv-name">Idle</span></span>
+            </div>
+            <div class="stat stat-wide">
+              <span class="k">STUN / GAP</span>
+              <span class="v"><span id="p2-stun">0F</span> <span id="p2-gap" class="gap-tag">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hsd-row">
+          <div class="hsd-head">
+            <span>HSD / DECAY <em id="p2-hsd-src" class="src-tag">EST</em></span>
+            <span id="p2-hsd-text">100% · Fresh · 0 hits</span>
+          </div>
+          <div class="hsd-track"><div id="p2-hsd-fill" class="hsd-fill" style="width:100%"></div></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scrolling 60-frame Frame Meter -->
+    <section class="panel meter-panel">
+      <div class="panel-head">
+        <h2>FRAME METER <span class="panel-meta">72F rolling window · 60Hz</span></h2>
+        <div class="legend">
+          <span><i class="sw sw-startup"></i>Startup</span>
+          <span><i class="sw sw-active"></i>Active</span>
+          <span><i class="sw sw-recovery"></i>Recovery</span>
+          <span><i class="sw sw-cancelable"></i>Cancel</span>
+          <span><i class="sw sw-hitstun"></i>Hitstun</span>
+          <span><i class="sw sw-blockstun"></i>Blockstun</span>
+          <span><i class="sw sw-hitstop"></i>Hitstop</span>
+          <span><i class="sw sw-invuln"></i>Invuln</span>
+          <span><i class="sw sw-superflash"></i>Super</span>
+        </div>
+      </div>
+      <div class="meter-wrap">
+        <canvas id="meter-canvas" width="1200" height="86"></canvas>
+        <div id="meter-tooltip" class="tooltip hidden"></div>
+      </div>
+    </section>
+
+    <!-- Collapsible Hitbox / Hurtbox Panel -->
+    <section id="hitbox-panel" class="panel hitbox-panel hidden">
+      <div class="panel-head">
+        <h2>
+          HITBOX / HURTBOX VIEW
+          <span id="box-source-badge" class="pill pill-muted">DEMO BOXES</span>
+        </h2>
+        <div class="layer-pills">
+          <label><input type="checkbox" id="layer-hit" checked /> Hit</label>
+          <label><input type="checkbox" id="layer-hurt" checked /> Hurt</label>
+          <label><input type="checkbox" id="layer-push" checked /> Push</label>
+          <label><input type="checkbox" id="layer-throw" checked /> Throw</label>
+        </div>
+      </div>
+      <div class="hitbox-stage">
+        <canvas id="hitbox-canvas" width="1200" height="220"></canvas>
+        <div id="hitbox-empty-note" class="hitbox-note hidden">
+          Live box memory arrays are not calibrated yet. Configure <code>p1_boxes</code> / <code>p2_boxes</code> in
+          <code>profiles/umvc3_steam.json</code> or pair with an external viewer (see <strong>?</strong> Integration Notes).
+        </div>
+      </div>
+    </section>
+
+    <!-- Move History Tape -->
+    <section class="panel tape-panel">
+      <div class="panel-head">
+        <h2>EXCHANGE LOG <span class="panel-meta">recent moves</span></h2>
+      </div>
+      <div class="tape-scroll">
+        <table class="tape-table">
+          <thead>
+            <tr>
+              <th>Side</th>
+              <th>Move</th>
+              <th>ID</th>
+              <th>SU</th>
+              <th>AC</th>
+              <th>RC</th>
+              <th>Tot</th>
+              <th>Adv</th>
+              <th>Gap</th>
+              <th>Result</th>
+              <th>HSD</th>
+            </tr>
+          </thead>
+          <tbody id="tape-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Calibration & Offset Profile Drawer -->
+    <aside id="cal-drawer" class="drawer hidden" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <h2>Offset Profile Calibration</h2>
+          <p class="drawer-sub">Cross-platform pointer chain editor (saved to <code>profiles/umvc3_steam.json</code>)</p>
+        </div>
+        <button id="btn-close-cal" class="btn">Close</button>
+      </div>
+
+      <div class="drawer-controls">
+        <div class="filter-group">
+          <button class="btn btn-sm active" data-filter="required">Required (5)</button>
+          <button class="btn btn-sm" data-filter="configured">Configured</button>
+          <button class="btn btn-sm" data-filter="all">All Fields</button>
+        </div>
+        <div class="mode-switch">
+          <span>Source:</span>
+          <button class="btn btn-sm" data-mode="demo">Demo</button>
+          <button class="btn btn-sm" data-mode="auto">Auto</button>
+          <button class="btn btn-sm" data-mode="live">Live Only</button>
+        </div>
+      </div>
+
+      <div id="fields-list" class="fields-list"></div>
+
+      <div class="ct-import-box">
+        <h3>Cheat Engine <code>.CT</code> XML Pointer Importer</h3>
+        <textarea id="ct-xml-input" rows="4" placeholder="Paste Cheat Engine XML (<CheatTable> or <CheatEntry> snippets) to reverse offsets into traversal order…"></textarea>
+        <div class="ct-actions">
+          <button id="btn-parse-ct" class="btn btn-accent">Parse .CT XML</button>
+          <span id="ct-status" class="status-sub"></span>
+        </div>
+        <div id="ct-results" class="ct-results"></div>
+      </div>
+    </aside>
+
+    <!-- Integration Notes Modal -->
+    <div id="guide-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>UMvC3 Steam Integration &amp; Hotkeys</h2>
+          <button id="btn-close-guide" class="btn">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="guide-grid">
+            <div>
+              <h3>Keyboard Shortcuts</h3>
+              <ul class="hotkey-list">
+                <li><kbd>Space</kbd> Pause / Resume stream</li>
+                <li><kbd>.</kbd> / <kbd>&gt;</kbd> Step +1 frame</li>
+                <li><kbd>R</kbd> Reset engine &amp; move log</li>
+                <li><kbd>H</kbd> Toggle Hitbox / Hurtbox view</li>
+                <li><kbd>C</kbd> Toggle Compact HUD mode</li>
+                <li><kbd>T</kbd> Toggle OBS transparent mode</li>
+                <li><kbd>O</kbd> Open Offset Calibration drawer</li>
+                <li><kbd>?</kbd> Open this guide</li>
+              </ul>
+            </div>
+            <div>
+              <h3>OBS &amp; Second-Monitor Use</h3>
+              <p>Add a Browser Source pointing to <code>http://127.0.0.1:8765/?transparent=1</code> (recommended <code>1280x520</code>). Use <code>--host 0.0.0.0</code> if viewing from a phone, tablet, or second PC.</p>
+              <h3>Linux / Steam Deck (Proton)</h3>
+              <p><code>LinuxProtonMemoryReader</code> attaches to <code>umvc3.exe</code> via <code>/proc/&lt;pid&gt;/maps</code> and <code>process_vm_readv</code>. If reads are blocked by Yama ptrace restrictions, run:</p>
+              <pre>sudo sysctl -w kernel.yama.ptrace_scope=0</pre>
+            </div>
+          </div>
+
+          <h3>Hitbox / Hurtbox External Viewer Notes</h3>
+          <p class="status-sub">Since no unverified hardcoded addresses are bundled, you can either map <code>p1_boxes</code> / <code>p2_boxes</code> in the profile or pair this overlay with these open-source UMvC3 Steam tools:</p>
+          <div id="viewer-list" class="viewer-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
