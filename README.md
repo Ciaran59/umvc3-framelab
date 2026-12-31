@@ -73,6 +73,10 @@ python3 run.py status
 python3 tools/probe_cancel_bits.py --seconds 8
 ```
 
+## AI Disclosure
+
+This project was built with AI assistance using **Gemini Helium (High)** in **Google Antigravity**. Memory offsets were derived from the open-source community tools credited below and verified live against UMvC3 Steam (with Timestone rollback) along with automated unit tests (`python3 -m unittest discover -s tests -v`).
+
 ## Credits & Acknowledgements
 
 UMvC3 Steam memory layout and tooling research made possible by the community:
